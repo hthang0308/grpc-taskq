@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package taskq.v1;
+
+option go_package = "github.com/hthang0308/grpc-taskq/gen;taskqpb";
+
+// TaskQueue accepts work, runs it on a pool of workers, and lets clients watch
+// task state change in real time.
+service TaskQueue {
+  // Submit enqueues a task and returns it in the QUEUED state.
+  rpc Submit(SubmitRequest) returns (Task);
+  // Get returns the current state of one task.
+  rpc Get(GetRequest) returns (Task);
+  // Watch streams every task state change until the client disconnects.
+  rpc Watch(WatchRequest) returns (stream Task);
+  // Stats returns a snapshot of queue counters.
+  rpc Stats(StatsRequest) returns (StatsReply);
+}
+
+enum State {
+  STATE_UNSPECIFIED = 0;
+  QUEUED = 1;
+  RUNNING = 2;
+  DONE = 3;
+  FAILED = 4;
+}
+
+message Task {
+  string id = 1;
+  string kind = 2;
+  string payload = 3;
+  State state = 4;
+  string result = 5;
+  int64 submitted_unix = 6;
+}
+
+message SubmitRequest {
+  string kind = 1;
+  string payload = 2;
+}
+
+message GetRequest {
+  string id = 1;
+}
+
+message WatchRequest {
+  // When set, only stream tasks of this kind.
+  string kind = 1;
+}
+
+message StatsRequest {}
+
+message StatsReply {
+  int64 queued = 1;
+  int64 running = 2;
+  int64 done = 3;
+  int64 failed = 4;
+}
