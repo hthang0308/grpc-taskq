@@ -30,7 +30,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // TaskQueue accepts work, runs it on a pool of workers, and lets clients watch
-// task state change in real time.
+// task state changes in real time.
 type TaskQueueClient interface {
 	// Submit enqueues a task and returns it in the QUEUED state.
 	Submit(ctx context.Context, in *SubmitRequest, opts ...grpc.CallOption) (*Task, error)
@@ -104,7 +104,7 @@ func (c *taskQueueClient) Stats(ctx context.Context, in *StatsRequest, opts ...g
 // for forward compatibility.
 //
 // TaskQueue accepts work, runs it on a pool of workers, and lets clients watch
-// task state change in real time.
+// task state changes in real time.
 type TaskQueueServer interface {
 	// Submit enqueues a task and returns it in the QUEUED state.
 	Submit(context.Context, *SubmitRequest) (*Task, error)

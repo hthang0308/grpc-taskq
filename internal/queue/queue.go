@@ -83,8 +83,7 @@ func (q *Queue) Get(id string) (*pb.Task, bool) {
 }
 
 // Subscribe returns a channel of state changes and a cancel func. A filter of
-// "" receives every kind. The caller must drain the channel; a slow subscriber
-// drops updates rather than stalling a worker.
+// "" receives every kind. The caller must drain the channel it returns.
 func (q *Queue) Subscribe(kind string) (<-chan *pb.Task, func()) {
 	q.mu.Lock()
 	defer q.mu.Unlock()

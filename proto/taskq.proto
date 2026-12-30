@@ -5,7 +5,7 @@ package taskq.v1;
 option go_package = "github.com/hthang0308/grpc-taskq/gen;taskqpb";
 
 // TaskQueue accepts work, runs it on a pool of workers, and lets clients watch
-// task state change in real time.
+// task state changes in real time.
 service TaskQueue {
   // Submit enqueues a task and returns it in the QUEUED state.
   rpc Submit(SubmitRequest) returns (Task);
